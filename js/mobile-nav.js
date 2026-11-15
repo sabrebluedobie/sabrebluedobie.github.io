@@ -1,9 +1,26 @@
-document.addEventListener('DOMContentLoaded', initNavigation);
+// Run from the head so only a successfully loaded script opts out of the
+// accessible expanded-menu fallback before the first body paint.
+function initializeNavigationSafely() {
+  try {
+    initNavigation();
+  } catch (error) {
+    document.documentElement.classList.remove('nav-js');
+    document.querySelector('.site-nav')?.classList.remove('nav-ready');
+    document.querySelectorAll('#mainmenu, .dropdown-menu').forEach(menu => menu.removeAttribute('inert'));
+    console.error('Navigation initialization failed; using expanded navigation.', error);
+  }
+}
+document.documentElement.classList.add('nav-js');
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initializeNavigationSafely, { once: true });
+} else {
+  initializeNavigationSafely();
+}
 
 function initNavigation() {
   const menuButton = document.getElementById('menu-button');
   const mainMenu = document.getElementById('mainmenu');
-  if (!mainMenu || !menuButton) return;
+  if (!mainMenu || !menuButton) throw new Error('Navigation markup is incomplete');
   const nav = mainMenu.closest('.site-nav');
   const panels = [];
   const compact = window.matchMedia('(max-width: 991px)');

@@ -45,7 +45,9 @@ body {
 }
 
 .hero-image {
-  width: auto;
+  /* Reserve the final 2:3 portrait box before the image has decoded. */
+  width: 350px;
+  aspect-ratio: 2 / 3;
   max-width: 375px;
   max-height: 525px;
   height: auto;

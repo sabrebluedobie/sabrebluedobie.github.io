@@ -163,3 +163,7 @@
 <link rel="stylesheet" href="{{ href | split: '?' | first | relative_url }}?v={{ site.time | date: '%s' }}">
   {%- endfor -%}
 {%- endif -%}
+
+{% comment %}Run before body paint; failed/disabled JS keeps expanded navigation.
+Do not defer: the fallback would otherwise flash until DOMContentLoaded.{% endcomment %}
+<script data-cfasync="false" src="{{ '/js/mobile-nav.js' | relative_url }}?v={{ css_v }}"></script>
