@@ -20,7 +20,8 @@ It remains responsive at smaller widths. No image format/content was changed.
 
 ## Verification (2026-11-15)
 
--16 Node tests passed: three bootstrap regressions and13 existing Sabre reel tests.
+-Full Node suite:25/26 passed. The sole sitemap failure is reproduced on unchanged baseline.
+-Three bootstrap regressions,13 Sabre reel tests and all navigation tests passed.
 -JavaScript syntax and `git diff --check` passed; navigation SCSS compiled with Sass.
 -Isolated Chrome checks passed for drawer open/close, Escape/focus restoration,
   Tab wrap, keyboard dropdown operation, repeated toggles, background inert
@@ -43,9 +44,16 @@ not production PSI/CrUX data or a promise of identical deployed results.
 
 ## Remaining validation
 
-Full Jekyll build and `public-journeys.test.cjs` were not completed: the locked
-Nokogiri1.19.0 native extension fails compilation with the installed Ruby3.2.2
-and macOS compiler; system Ruby4 is incompatible with other locked dependencies.
-No Gemfile or lockfile changes were made. Run the full build and generated-site
-tests in a compatible environment before merging/deploying. Recheck production
-Lighthouse after an authorized deployment. No merge or deployment performed.
+Full Jekyll build passed. Initial native Nokogiri compilation failed, then was
+resolved for validation using official precompiled ARM gems at the same locked
+versions. Only a temporary copy of the lockfile gained ARM platform variants;
+repository Gemfile and lockfile remain unchanged.
+
+All26 tests ran:25 passed. The remaining sitemap test expects /learn.html while
+that page declares canonical /learn. The identical failure reproduced in a fresh
+unchanged baseline checkout (public-journey suite9/10). It is unrelated to this
+navigation fix and was not changed. Full-suite testing also prompted an
+idempotence guard so repeated navigation setup cannot duplicate click handlers.
+
+No push, merge or deployment performed. Recheck production Lighthouse after an
+authorized deployment.

@@ -22,6 +22,8 @@ function initNavigation() {
   const mainMenu = document.getElementById('mainmenu');
   if (!mainMenu || !menuButton) throw new Error('Navigation markup is incomplete');
   const nav = mainMenu.closest('.site-nav');
+  // Late-loaded scripts and repeated setup calls must not duplicate handlers.
+  if (nav?.classList.contains('nav-ready')) return;
   const panels = [];
   const compact = window.matchMedia('(max-width: 991px)');
   const background = Array.from(document.querySelectorAll('main, footer, .social-bar'));
