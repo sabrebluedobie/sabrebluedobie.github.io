@@ -66,9 +66,8 @@ function checkedPayload(value) {
 }
 
 export async function onRequest({ request, env }) {
-  // This deployment is deliberately disabled regardless of environment bindings.
-  const activationApproved = false;
-  if (!activationApproved || env.FORM_PROXY_ENABLED !== 'true') return reply(503, 'unavailable');
+  // Fail closed unless the production environment explicitly enables intake.
+  if (env.FORM_PROXY_ENABLED !== 'true') return reply(503, 'unavailable');
   if (request.method !== 'POST') return reply(405, 'method_not_allowed');
   // The browser must be on the configured site. This is not a bot defense;
   // apply the Cloudflare rate-limit rule before enabling production traffic.
